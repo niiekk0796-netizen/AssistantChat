@@ -1,0 +1,14 @@
+{
+  "name": "shkolkovo-assistant",
+  "version": "1.5.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test --experimental-test-isolation=none",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": {
+    "node": ">=22.8"
+  }
+}

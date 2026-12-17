@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Помощник Школково</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><div class="eyebrow">ШКОЛКОВО · ПОМОЩНИК ОТВЕТА</div>
+    <div class="title-line"><h1>Никто не ждёт<br>слишком долго.</h1><span class="brand">4<span>мин</span></span></div>
+    <div id="status" class="status">Подключение…</div>
+  </header>
+  <main>
+    <section class="metrics" aria-label="Сводка">
+      <div><strong id="waiting-count">0</strong><span>ждут ответа</span></div>
+      <div><strong id="overdue-count">0</strong><span>пора ответить</span></div>
+      <div><strong id="pinned-count">0</strong><span>закреплены ★</span></div>
+    </section>
+    <div class="control-buttons"><button id="popup-power" type="button">Вкл</button><button id="open-settings" type="button">⚙ Настройки</button><button id="toggle-widget" type="button">Скрыть плашку</button></div>
+    <p id="power-summary" class="note"></p>
+    <div class="section-title"><h2>Очередь ответа</h2><span>обычный лимит — 5 минут</span></div>
+    <div class="tabs" role="tablist" aria-label="Дети">
+      <button id="tab-all" type="button" role="tab" aria-selected="true" aria-controls="queue">Все</button>
+      <button id="tab-mine" type="button" role="tab" aria-selected="false" aria-controls="queue" tabindex="-1">Мои дети ★</button>
+    </div>
+    <p id="queue-hint" class="note">Сначала те, кто ждёт дольше всех</p>
+    <div id="queue" role="tabpanel" aria-labelledby="tab-all"></div>
+    <p id="coverage" class="note"></p>
+    <button id="grant-site-access" type="button" hidden>Разрешить доступ к Школково</button>
+    <p id="error" class="error" hidden></p>
+    <section id="popup-settings" hidden>
+    <div class="section-title"><h2>Настройки</h2><button id="close-settings" type="button" aria-label="Закрыть настройки">×</button></div>
+    <div id="settings-controls"></div>
+    <details open><summary>Сигналы и напоминания</summary>
+      <div class="settings">
+        <label><span>Звуки новых сообщений и напоминаний</span><input id="sound" type="checkbox"></label>
+        <label><span>Уведомления Windows</span><input id="notifications" type="checkbox"></label>
+        <label><span>После 4 минут повторять раз в минуту</span><input id="repeat" type="checkbox"></label>
+        <label><span>Кнопка помощника на странице чата</span><input id="widget" type="checkbox"></label>
+        <label><span>Громкость</span><input id="volume" type="range" min="0" max="100" aria-label="Громкость"></label>
+      </div>
+      <div class="tests"><button data-sound="message-starred.wav">▶ ★ Мои дети</button>
+        <button data-sound="message-other.wav">▶ ☆ Остальные</button>
+        <button data-sound="reminder-starred.wav">▶ Напоминание ★</button>
+        <button data-sound="reminder-other.wav">▶ Напоминание ☆</button></div>
+      <p class="note">★ — высокий тройной сигнал. ☆ — два низких тона. Напоминания звучат более настойчиво.</p>
+    </details>
+    </section>
+    <footer>Держите вкладку чата открытой и исключите её из спящих вкладок Edge. После установки обновите чат.
+      <a href="https://1.shkolkovo.online/chat" target="_blank" rel="noopener">Открыть Школково ↗</a></footer>
+  </main><script src="../content/floating.js"></script><script src="../ui/settings-ui.js"></script><script src="../content/ui.js"></script><script src="popup.js"></script>
+</body></html>

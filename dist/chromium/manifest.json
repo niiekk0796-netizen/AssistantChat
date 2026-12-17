@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Школково · Помощник ответа",
+  "version": "1.5.1",
+  "description": "Помощник чата: кнопка включения, часы работы, разные звуки для ★ и ☆ и карточки с таймером. Размеры настраиваются отдельно.",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://1.shkolkovo.online/*"
+  ],
+  "background": {
+    "service_worker": "src/background/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Кто ждёт ответа",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": "assets/icons/icon128.png"
+  },
+  "icons": {
+    "128": "assets/icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://1.shkolkovo.online/*"
+      ],
+      "js": [
+        "src/content/bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://1.shkolkovo.online/*"
+      ],
+      "js": [
+        "src/content/floating.js",
+        "src/ui/settings-ui.js",
+        "src/content/ui.js",
+        "src/content/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
